@@ -1,5 +1,5 @@
 #+TITLE: Messenger Unification — Shared Window Placement and Key Conventions
-#+AUTHOR: Craig Jennings & Claude
+#+AUTHOR: Craig Jennings
 #+DATE: 2026-06-11
 #+TODO: TODO | DONE
 #+TODO: DRAFT READY DOING | IMPLEMENTED SUPERSEDED CANCELLED
@@ -8,6 +8,7 @@
 :PROPERTIES:
 :ID:       4bfc2011-8ffc-4765-8886-91df12141171
 :END:
+- 2026-11-20 Fri @ 16:59:50 -0600 — premise shift: the telega client was retired to archive/ too (4df81e5e), and =C-; T= now belongs to the test runner (0b3542bc). Slack and ERC are the only live in-Emacs backends, so the telega phase, the Telega column in the per-app key table, and every Telega entry in the leaf-alphabet table are a design record, not a plan. They need the same rewrite as the Signal material before this leaves DRAFT.
 - 2026-07-14 Tue @ 01:10:00 -0500 — premise shift: the signel client was retired to archive/ (agents drive Signal via signal-cli), so the registry example, the "signel remains the running reference" language, and the backend list all need a rewrite before this leaves DRAFT — the live in-Emacs backends are now telega and Slack, with smoke (~/code/smoke) still the future native adopter. Also landed since the 06-11 survey: slack-config gained signel-shape notification hardening (c69f2f56) and telega notifications are on (5bc5ef7a), so the shared cj/messenger-notify extraction has two live call sites ready.
 - 2026-07-04 Sat @ 15:30:41 -0500 — retrofitted to status-heading convention; keyword DRAFT from existing :STATUS: not-started (held open for more ideas)
 
@@ -228,13 +229,14 @@ confirm, C-c C-k cancel, C-c C-a attach) owned by =cj/messenger-mode=. The secon
 is the cross-app aggregate verb (decision 6's jump-to-unread, one global chord
 that raises the newest unread conversation in /any/ backend). This third surface
 is the per-app global prefix: each messenger hangs off =C-;= with its own second
-key (=S= Slack, =M= Signal, =T= Telega, =E= ERC), and today the third key, the
-action leaf, is ad hoc per app. The goal: one leaf alphabet so the same action
-is the same final keystroke under every messenger.
+key (=S= Slack, =E= ERC, and before they were retired =M= Signal and =T=
+Telega), and today the third key, the action leaf, is ad hoc per app. The goal:
+one leaf alphabet so the same action is the same final keystroke under every
+messenger.
 
 ** The problem: the same key means different things today
 
-| Action               | Slack (C-; S) | Signal (C-; M) | Telega (C-; T) | ERC (C-; E) |
+| Action               | Slack (C-; S) | Signal (C-; M) | Telega (was T) | ERC (C-; E) |
 |----------------------+---------------+----------------+----------------+-------------|
 | Open a chat by name  | C             | m              | unbound        | c           |
 |----------------------+---------------+----------------+----------------+-------------|
@@ -271,8 +273,10 @@ open the dashboard / roster overview.
 
 ** Proposed unified leaf alphabet
 
-Keep each app's second key (=S M T E=); make the third key identical across all
-four so the action is the same tail-keystroke regardless of app.
+Keep each live app's second key (=S= and =E=; =M= and =T= went when Signal and
+Telega were retired, and =T= is now the test runner); make the third key
+identical across every messenger so the action is the same tail-keystroke
+regardless of app.
 
 | Leaf  | Action                       | Backends that can bind it today      |
 |-------+------------------------------+--------------------------------------|
