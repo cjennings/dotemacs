@@ -540,11 +540,11 @@ Format: chord — command — what it does.
 - C-; s p — cj/prepend-to-lines-in-region-or-buffer
 - C-; s I — change-inner ; C-; s O — change-outer
 
-*** C-; t — Test runner
-- C-; t r — cj/test-run-smart ; C-; t R — cj/test-run-all ; C-; t . — cj/run-test-at-point
-- C-; t a — cj/test-focus-add ; C-; t b — cj/test-focus-add-this-buffer-file
-- C-; t c — cj/test-focus-clear ; C-; t v — cj/test-view-focused
-- C-; t L — cj/test-load-all ; C-; t t — cj/test-toggle-mode
+*** C-; T — Test runner
+- C-; T r — cj/test-run-smart ; C-; T R — cj/test-run-all ; C-; T . — cj/run-test-at-point
+- C-; T a — cj/test-focus-add ; C-; T b — cj/test-focus-add-this-buffer-file
+- C-; T c — cj/test-focus-clear ; C-; T v — cj/test-view-focused
+- C-; T L — cj/test-load-all ; C-; T t — cj/test-toggle-mode
 
 *** C-; v — Version control (git / forge)
 - C-; v c — cj/git-clone-clipboard-url ; C-; v d — cj/goto-git-gutter-diff-hunks
@@ -557,11 +557,11 @@ Format: chord — command — what it does.
 - C-; w r — cj/remove-leading-trailing-whitespace ; C-; w - — cj/hyphenate-whitespace-in-region
 - C-; w t — untabify ; C-; w T — tabify
 
-*** C-; x — Terminal (ghostel)
-- C-; x t — cj/term-toggle ; C-; x N — ghostel (new) ; C-; x c — cj/term-copy-mode-dwim
-- C-; x h — cj/term-tmux-history ; C-; x l — ghostel-clear-scrollback
-- C-; x n — ghostel-next-prompt ; C-; x p — ghostel-previous-prompt
-- C-; x q — ghostel-send-next-key
+*** C-; t — Terminal (ghostel)
+- C-; t t — cj/term-toggle ; C-; t N — ghostel (new) ; C-; t c — cj/term-copy-mode-dwim
+- C-; t h — cj/term-tmux-history ; C-; t l — ghostel-clear-scrollback
+- C-; t n — ghostel-next-prompt ; C-; t p — ghostel-previous-prompt
+- C-; t q — ghostel-send-next-key
 
 ** Appendix B — The M-S- family (18 keys)
 
