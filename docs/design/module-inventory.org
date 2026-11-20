@@ -10,7 +10,7 @@ each module is inspected and classified. A module moves from [[*Pending
 classification][Pending classification]] into [[*Classified modules][Classified
 modules]] once its source has been read and its load-graph header written.
 
-Phase 1 exit criterion: every module required by =init.el= (103 total) is
+Phase 1 exit criterion: every module required by =init.el= (102 total) is
 represented here with a category and target load shape, every eager survivor
 has a documented reason, and top-level timer/process/network side effects are
 identified. Classification proceeds in batches; the header-validation test
@@ -31,8 +31,8 @@ This inventory is independent from the helper inventory owned by
 - Batch 6 (Programming modules, Layer 2-4): classified. 10 modules.
 - Batch 7 (Org modules, Layer 3-4): classified. 13 modules.
 - Batch 8 (Domain / integration / optional modules, Layer 2-4): classified. 18 modules.
-- Batch 9 (Remaining domain / integration / optional modules, Layer 2-4): classified. 19 modules.
-- 103 of 103 modules classified. Phase 1 classification complete.
+- Batch 9 (Remaining domain / integration / optional modules, Layer 2-4): classified. 18 modules.
+- 102 of 102 modules classified. Phase 1 classification complete.
 - No load-order changes have been made; =init.el= keeps its current eager order.
 
 * Legend
@@ -232,7 +232,6 @@ owns the intentional end-of-startup buffer-bury timer.
 | =restclient-config= | 3 | D/P | eager | command | none | package config | yes |
 | =slack-config= | 4 | O/D/P | eager | command | system-lib, cl-lib | package config | yes |
 | =system-commands= | 3 | D/S | eager | command | keybindings, rx | system-command keymap under cj/custom-keymap | yes |
-| =telega-config= | 4 | O/D/P | eager | command | keybindings | telega keymap under cj/custom-keymap | yes |
 | =tramp-config= | 3 | D/P | eager | package | none | package config | yes |
 | =transcription-config= | 4 | O/D/P | eager | command | dired, notifications, system-lib, user-constants | 1 add-to-list | yes |
 | =video-audio-recording= | 4 | O/D/S | eager | command | system-lib, keybindings | cj/record-map under C-; r | yes |
@@ -286,4 +285,4 @@ found and fixed; the =Phase 2 fix:= notes below describe the change applied.
 
 * Pending classification
 
-- None. Every module required by =init.el= is classified (103 of 103).
+- None. Every module required by =init.el= is classified (102 of 102).

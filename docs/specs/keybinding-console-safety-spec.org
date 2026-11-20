@@ -349,7 +349,6 @@ Format: chord — command — what it does.
 - C-; k — cj/org-babel-toggle-confirm — toggle the org-babel eval confirmation
 - C-; P — cj/projectile-reset-cmds — reset projectile's cached project commands
 - C-; SPC — cj/switch-to-previous-buffer — toggle to the previous buffer
-- C-; T — cj/telega — open Telegram (telega)
 - C-; | — display-fill-column-indicator-mode — toggle the fill-column rule
 - C-; # c — cj/count-characters-buffer-or-region — count characters
 - C-; # w — cj/count-words-buffer-or-region — count words

@@ -33,6 +33,8 @@ Retired files keep their origin directory so a restore is a straight move back:
 - =archive/custom/= — retired vendored third-party files
 - =archive/tests/= — tests belonging to retired modules
 - =archive/gptel/= — the gptel feature subtree, retired as a unit
+- =archive/scripts/= — setup scripts that served a retired module
+- =archive/docker/= — container build files that served a retired module
 
 * Inventory
 
@@ -53,6 +55,17 @@ Retired files keep their origin directory so a restore is a straight move back:
   files moved to =archive/tests/= with it (=test-signal-config*.el=,
   =test-signel-*.el=). The spec record is
   =docs/specs/signal-client-spec.org= (IMPLEMENTED, then retired).
+- =telega-config.el= — the Telegram client (telega.el with TDLib in a pinned
+  docker image), retired whole on 2026-11-20 because I'd stopped using it. Its
+  three ERT files and the bats suite for the setup script moved to
+  =archive/tests/=. The pieces that only existed to serve it moved too:
+  =archive/scripts/setup-telega.sh= and =archive/docker/telega-server/=. The
+  =make telega-image= target was deleted, so a restore has to bring back that
+  target along with the files; the tag it built was
+  =cj/telega-server:1.8.66-glycin=. Retiring it freed =C-; T= and the
+  dashboard's =G= launcher. The installed =telega= package is untracked, so
+  I delete it by hand on each machine. The pin-mismatch diagnosis stays in
+  =docs/design/2026-08-23-telega-docker-pin-tdlib-mismatch.org=.
 
 ** archive/custom/
 

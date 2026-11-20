@@ -500,9 +500,7 @@ Prompts with completing-read to select from available backends."
   (define-key dirvish-mode-map (kbd "T") #'cj/transcribe-media-at-point))
 
 ;; Reach the transcription commands via M-x.  The previous `C-; T'
-;; menu was retired so the top-level slot could go to telega (which
-;; finally has a clean mnemonic at `C-; T' once nothing else is
-;; fighting over the same key).
+;; menu was retired to free that top-level slot.
 
 (provide 'transcription-config)
 ;;; transcription-config.el ends here

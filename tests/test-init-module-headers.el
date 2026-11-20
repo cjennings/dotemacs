@@ -135,7 +135,6 @@
     "restclient-config"
     "slack-config"
     "system-commands"
-    "telega-config"
     "tramp-config"
     "transcription-config"
     "video-audio-recording"
