@@ -41,6 +41,8 @@
 (declare-function org-id-uuid "org-id")
 (declare-function org-entry-get "org")
 (declare-function nov-mode "ext:nov")
+(declare-function org-link-set-parameters "ol")
+(declare-function org-pdftools-store-link "ext:org-pdftools")
 (declare-function pdf-view-mode "ext:pdf-view")
 ;; pdf-tools fit commands (lazily loaded with pdf-tools)
 (declare-function pdf-view-fit-width-to-window "pdf-view")
@@ -249,9 +251,31 @@ From a PDF/EPUB: starts org-noter session if inactive, then inserts note."
 (use-package djvu
   :defer 0.5)
 
+;; The pdf: link type is registered when Org's link library loads, against
+;; org-pdftools' autoloaded handlers.  I used to gate this on pdf-tools,
+;; which only loads once a PDF is opened, so pdf: links in an Org file were
+;; dead until then.  Registering by hand keeps org-pdftools (and the
+;; pdf-tools stack it requires) unloaded until a link is actually used.
 (use-package org-pdftools
-  :after (org pdf-tools)
-  :hook (org-mode . org-pdftools-setup-link))
+  :defer t)
+
+(defun cj/org-pdftools--store-link ()
+  "Store a pdf: link when the current buffer is a PDF view or PDF occur.
+Elsewhere return nil without loading org-pdftools, so storing a link in an
+ordinary buffer does not pull in the pdf-tools stack."
+  (when (memq major-mode '(pdf-view-mode pdf-occur-buffer-mode))
+    (org-pdftools-store-link)))
+
+(defun cj/org-pdftools-register-link ()
+  "Register the pdf: Org link type against org-pdftools' handlers."
+  (org-link-set-parameters "pdf"
+                           :follow #'org-pdftools-open
+                           :complete #'org-pdftools-complete-link
+                           :store #'cj/org-pdftools--store-link
+                           :export #'org-pdftools-export))
+
+(with-eval-after-load 'ol
+  (cj/org-pdftools-register-link))
 
 (use-package org-noter
   :after (:any org pdf-tools djvu nov)
